@@ -8,37 +8,19 @@ Three reinforcement learning experiments with [Gymnasium](https://gymnasium.fara
 2. **Atari PPO** — Breakout and BeamRider from pixels, with a learning-rate sweep on Breakout.
 3. **HalfCheetah behaviour cloning** — imitation learning from expert MuJoCo trajectories.
 
-The notebooks are the executed runs. GitHub often cannot render `.ipynb` files of this size, so the
-same notebooks are also published as HTML on
-[GitHub Pages](https://standal0n3max.github.io/rl-experiments/). Plots, GIFs, MP4s, logs, and final
-weights live in [`results/`](results/).
+Executed notebooks are in [`notebooks/`](notebooks/). HTML versions are on
+[GitHub Pages](https://standal0n3max.github.io/rl-experiments/). Plots, GIFs, logs, and final
+weights are in [`results/`](results/).
 
 ## Gallery
 
-| CartPoleLeftRight (`ppo_wide`) | Breakout baseline | BeamRider |
+CartPoleLeftRight, policy `ppo_wide`:
+
+![CartPoleLeftRight policy](results/cartpole_leftright/videos/leftright.gif)
+
+| Breakout baseline | BeamRider | HalfCheetah behaviour cloning |
 | --- | --- | --- |
-| ![CartPoleLeftRight policy](results/cartpole_leftright/videos/leftright.gif) | ![Breakout PPO](results/atari_ppo/videos/breakout_baseline.gif) | ![BeamRider PPO](results/atari_ppo/videos/beamrider.gif) |
-
-![HalfCheetah behaviour cloning](results/halfcheetah_bc/videos/halfcheetah_bc.gif)
-
-MP4 recordings: [CartPole episode 0](results/cartpole_leftright/videos/leftright-episode-0.mp4),
-[episode 1](results/cartpole_leftright/videos/leftright-episode-1.mp4),
-[episode 2](results/cartpole_leftright/videos/leftright-episode-2.mp4),
-[Breakout](results/atari_ppo/videos/breakout_baseline.mp4),
-[BeamRider](results/atari_ppo/videos/beamrider.mp4),
-[HalfCheetah](results/halfcheetah_bc/videos/halfcheetah_bc.mp4).
-
-![CartPoleLeftRight training curves](results/cartpole_leftright/figures/reward_plot.png)
-
-![Atari observation stack](results/atari_ppo/figures/observation_stack.png)
-
-![Breakout learning-rate sweep](results/atari_ppo/figures/breakout_lr_sweep.png)
-
-![Atari training curves](results/atari_ppo/figures/reward_plot.png)
-
-![HalfCheetah BC loss](results/halfcheetah_bc/figures/bc_loss.png)
-
-![HalfCheetah BC reward vs expert](results/halfcheetah_bc/figures/reward_plot.png)
+| ![Breakout PPO](results/atari_ppo/videos/breakout_baseline.gif) | ![BeamRider PPO](results/atari_ppo/videos/beamrider.gif) | ![HalfCheetah behaviour cloning](results/halfcheetah_bc/videos/halfcheetah_bc.gif) |
 
 ## CartPoleLeftRight
 
@@ -58,6 +40,10 @@ Three PPO runs of 100,000 steps:
 
 The wide `smooth` policy reaches a last-20 mean of about 78. The sparse `goal` reward stays near 18
 after the same budget: the agent rarely sees a non-zero return, so PPO has little gradient to follow.
+
+![CartPoleLeftRight training curves](results/cartpole_leftright/figures/reward_plot.png)
+
+*Episode reward during training. Points are single episodes; the line is a 50-episode moving average.*
 
 - Notebook: [`notebooks/cartpole_leftright.ipynb`](notebooks/cartpole_leftright.ipynb)
   ([HTML](https://standal0n3max.github.io/rl-experiments/cartpole_leftright.html),
@@ -86,6 +72,18 @@ setting fixed:
 The best rate on this budget is `5e-4`. BeamRider is trained for 5M steps with that rate.
 Mean reward over the last 50 episodes: **1908**.
 
+![Atari observation stack](results/atari_ppo/figures/observation_stack.png)
+
+*Agent observation: a stack of four 84×84 grayscale frames. The bottom row uses auto contrast because the raw Breakout screen is dark.*
+
+![Breakout learning-rate sweep](results/atari_ppo/figures/breakout_lr_sweep.png)
+
+*Breakout episode reward for learning rates `1e-4`, `2.5e-4`, and `5e-4`, with every other setting fixed.*
+
+![Atari training curves](results/atari_ppo/figures/reward_plot.png)
+
+*Training curves for the Breakout runs and the final BeamRider agent. The two games use separate panels because the reward scales differ.*
+
 - Notebook: [`notebooks/atari_ppo.ipynb`](notebooks/atari_ppo.ipynb)
   ([HTML](https://standal0n3max.github.io/rl-experiments/atari_ppo.html),
   [nbviewer](https://nbviewer.org/github/standal0n3max/rl-experiments/blob/main/notebooks/atari_ppo.ipynb))
@@ -105,6 +103,14 @@ for 60 epochs.
 | Expert (dataset) | 9810 |
 
 The cloned policy recovers **93%** of the expert return.
+
+![HalfCheetah BC loss](results/halfcheetah_bc/figures/bc_loss.png)
+
+*Behaviour cloning loss over 60 epochs: train vs validation, the negative log-likelihood of expert actions, and the batch log from `imitation`.*
+
+![HalfCheetah BC reward vs expert](results/halfcheetah_bc/figures/reward_plot.png)
+
+*Mean episode reward of the random policy, the dataset expert, and the trained BC policy.*
 
 - Notebook: [`notebooks/halfcheetah_bc.ipynb`](notebooks/halfcheetah_bc.ipynb)
   ([HTML](https://standal0n3max.github.io/rl-experiments/halfcheetah_bc.html),
@@ -126,7 +132,7 @@ rl-experiments/
 ├── README.md
 ├── LICENSE
 ├── notebooks/          # executed runs
-├── results/            # figures, videos, logs, final weights
+├── results/            # figures, GIFs, logs, final weights
 └── docs/               # HTML versions of the notebooks (GitHub Pages)
 ```
 
