@@ -1,0 +1,26 @@
+{
+  "env_id": "HalfCheetah-v4",
+  "dataset": "NathanGavenski/HalfCheetah-v4",
+  "n_episodes": 1000,
+  "expert_mean_reward": 9809.941716707017,
+  "random_mean_reward": -266.7128529730671,
+  "bc_mean_reward": 9124.143818988745,
+  "bc_std_reward": 330.85392321653063,
+  "fraction_of_expert": 0.930091542078144,
+  "n_epochs": 60,
+  "net_arch": [
+    256,
+    256
+  ],
+  "batch_size": 256,
+  "learning_rate": 0.0003,
+  "initial_train_loss": 139.25255498046874,
+  "final_train_loss": -7.314670346832275,
+  "initial_val_loss": 139.4787862548828,
+  "final_val_loss": -6.595482875061035,
+  "video_episode_rewards": [
+    9232.132719233921,
+    9189.274622845896,
+    9375.328266509177
+  ]
+}

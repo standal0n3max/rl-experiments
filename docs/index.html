@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>rl-experiments</title>
+  <style>
+    :root { color-scheme: light; }
+    body {
+      margin: 0 auto;
+      max-width: 980px;
+      padding: 32px 20px 64px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+      color: #1f2328;
+      background: #ffffff;
+    }
+    h1, h2 { line-height: 1.25; }
+    a { color: #0969da; }
+    .muted { color: #656d76; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    figure { margin: 0; }
+    img, video { width: 100%; height: auto; background: #f6f8fa; border-radius: 8px; }
+    figcaption { margin-top: 6px; font-size: 14px; color: #656d76; }
+    table { border-collapse: collapse; width: 100%; margin: 12px 0 24px; }
+    th, td { border: 1px solid #d0d7de; padding: 8px 10px; text-align: left; }
+    th { background: #f6f8fa; }
+    ul { padding-left: 1.2em; }
+  </style>
+</head>
+<body>
+  <h1>rl-experiments</h1>
+  <p>
+    Three reinforcement learning experiments with Gymnasium, Stable-Baselines3, and imitation:
+    a custom CartPole environment, Atari PPO with a learning-rate sweep, and HalfCheetah behaviour cloning.
+  </p>
+  <p class="muted">
+    Source notebooks and result files:
+    <a href="https://github.com/standal0n3max/rl-experiments">github.com/standal0n3max/rl-experiments</a>
+  </p>
+
+  <h2>Notebooks</h2>
+  <ul>
+    <li><a href="cartpole_leftright.html">CartPoleLeftRight</a></li>
+    <li><a href="atari_ppo.html">Atari PPO</a></li>
+    <li><a href="halfcheetah_bc.html">HalfCheetah behaviour cloning</a></li>
+  </ul>
+
+  <h2>CartPoleLeftRight</h2>
+  <p>
+    Five-dimensional observation with a left/right goal. PPO, 100,000 steps.
+    Wide <code>smooth</code> last-20 mean 78.17; <code>goal</code> last-20 mean 17.65.
+  </p>
+  <div class="grid">
+    <figure>
+      <img src="media/leftright.gif" alt="CartPoleLeftRight policy"/>
+      <figcaption>ppo_wide on CartPoleLeftRight</figcaption>
+    </figure>
+    <figure>
+      <img src="media/cartpole_reward_plot.png" alt="CartPoleLeftRight training curves"/>
+      <figcaption>Episode reward during training</figcaption>
+    </figure>
+  </div>
+  <p>MP4:
+    <a href="media/leftright-episode-0.mp4">episode 0</a>,
+    <a href="media/leftright-episode-1.mp4">episode 1</a>,
+    <a href="media/leftright-episode-2.mp4">episode 2</a>
+  </p>
+  <video controls src="media/leftright-episode-0.mp4"></video>
+
+  <h2>Atari PPO</h2>
+  <p>
+    Breakout and BeamRider from 84×84×4 frames. Learning-rate sweep on Breakout for 1.5M steps:
+    best rate <code>5e-4</code>, mean last-50 = 37.2. BeamRider, 5M steps, mean last-50 = 1908.
+  </p>
+  <div class="grid">
+    <figure>
+      <img src="media/breakout_baseline.gif" alt="Breakout PPO"/>
+      <figcaption>Breakout baseline</figcaption>
+    </figure>
+    <figure>
+      <img src="media/beamrider.gif" alt="BeamRider PPO"/>
+      <figcaption>BeamRider</figcaption>
+    </figure>
+  </div>
+  <p>
+    <img src="media/observation_stack.png" alt="Atari observation stack"/>
+  </p>
+  <p>
+    <img src="media/breakout_lr_sweep.png" alt="Breakout learning-rate sweep"/>
+  </p>
+  <p>
+    <img src="media/atari_reward_plot.png" alt="Atari training curves"/>
+  </p>
+  <div class="grid">
+    <figure>
+      <video controls src="media/breakout_baseline.mp4"></video>
+      <figcaption>Breakout MP4</figcaption>
+    </figure>
+    <figure>
+      <video controls src="media/beamrider.mp4"></video>
+      <figcaption>BeamRider MP4</figcaption>
+    </figure>
+  </div>
+
+  <h2>HalfCheetah behaviour cloning</h2>
+  <p>
+    Dataset NathanGavenski/HalfCheetah-v4, network [256, 256].
+    BC 9124 versus expert 9810 (93%) and a random policy −267.
+  </p>
+  <p>
+    <img src="media/halfcheetah_bc.gif" alt="HalfCheetah behaviour cloning"/>
+  </p>
+  <p>
+    <img src="media/bc_loss.png" alt="HalfCheetah BC loss"/>
+  </p>
+  <p>
+    <img src="media/halfcheetah_reward_plot.png" alt="HalfCheetah BC reward versus expert"/>
+  </p>
+  <video controls src="media/halfcheetah_bc.mp4"></video>
+</body>
+</html>
